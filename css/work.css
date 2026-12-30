@@ -1,0 +1,62 @@
+/* Project pages: the name first, one line about the job, then the pictures. The aurora rises from behind the first row. */
+.ph { position: relative; padding: calc(148 * var(--u)) var(--gut) calc(92 * var(--u)); }
+.ph h1 { font-size: calc(var(--fs, 236) * var(--u)); line-height: 1; letter-spacing: -.035em; white-space: nowrap; text-wrap: nowrap; margin-left: -.03em; font-variant-ligatures: none; }
+.ph h1 br { display: none; }
+.ph h1 br.d { display: inline; }
+.ph__info { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: calc(60 * var(--u)); align-items: end; margin-top: calc(52 * var(--u)); }
+.ph__lead { font: 400 calc(38 * var(--u))/1.16 var(--serif); letter-spacing: -.035em; max-width: 21em; text-wrap: balance; }
+.ph__meta { display: grid; gap: 2px; justify-items: end; text-align: right; font-size: var(--body); color: var(--ink-2); }
+html:not(.live) .ph { z-index: 0; }
+html:not(.live) .ph::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(-350 * var(--u)); height: calc(620 * var(--u)); background: linear-gradient(to top, #fff, rgba(255, 255, 255, 0) calc(170 * var(--u))) 50% 100% / 100% 100% no-repeat, url(../img/aurora.webp) 50% 100% / max(100%, calc(1440 * var(--u))) 100% no-repeat; }
+
+/* the pictures: rows whose pictures share one height, whatever their shapes. --r is width / height */
+.pg { position: relative; display: grid; gap: calc(16 * var(--u)); padding: 0 var(--gut); }
+.pr { display: flex; gap: calc(16 * var(--u)); }
+.pi { flex: var(--r, .8) 1 0; min-width: 0; margin: 0; }
+.pi a { display: block; position: relative; overflow: hidden; border-radius: calc(20 * var(--u)); background: var(--cream); cursor: zoom-in; }
+.pi a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(23, 19, 15, .08); pointer-events: none; }
+/* a board that already has its own shape: no frame, no rounding */
+.pi--b a { border-radius: 0; background: none; }
+.pi--b a::after { display: none; }
+.pi img { width: 100%; height: auto; transition: transform 1.1s var(--ease); }
+@media (hover: hover) { .pi a:hover img { transform: scale(1.02); } .pi--b a:hover img { transform: none; } } /* a calm step closer; a board keeps its own edges */
+/* where the keyboard is: a ring inside the picture, light and dark, so it shows on every one */
+.pi a:focus-visible { outline: none; } .by-key .pi a:focus-visible::after { display: block; border: 3px solid #fff; outline: 3px solid var(--ink); outline-offset: -6px; }
+.tip { position: fixed; z-index: 40; left: 50%; bottom: max(22px, calc(30 * var(--u))); padding: max(13px, calc(15 * var(--u))) max(22px, calc(28 * var(--u))); border-radius: 99px; font-size: max(15px, calc(17 * var(--u))); font-weight: 500; line-height: 1.4; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(-50%, 24px); transition: opacity .4s, transform .6s var(--ease), visibility 0s .4s; pointer-events: none; }
+.tip.on { opacity: 1; visibility: visible; transform: translateX(-50%); transition: opacity .4s, transform .6s var(--ease); }
+.tip.glass { background: rgba(255, 255, 255, .72); } .tip > :not(canvas) { position: relative; z-index: 1; }
+.tip .t-t { display: none; } @media (hover: none) { .tip .t-c { display: none; } .tip .t-t { display: inline; } }
+
+.pn { position: relative; display: block; margin-top: calc(110 * var(--u)); padding: calc(90 * var(--u)) var(--gut) calc(130 * var(--u)); }
+.pn__in { display: grid; grid-template-columns: minmax(0, 1fr) calc(300 * var(--u)); gap: calc(60 * var(--u)); align-items: center; }
+.pn h2 { font-size: calc(min(var(--fs, 183) * .7, 128) * var(--u)); line-height: 1; letter-spacing: -.035em; margin-left: -.03em; }
+.pn h2 br { display: none; } .pn h2 br.d { display: inline; }
+.pn .btn { margin-top: calc(34 * var(--u)); }
+.pn__pic { border-radius: calc(20 * var(--u)); overflow: hidden; aspect-ratio: 4 / 5; background: var(--cream); }
+.pn__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+@media (hover: hover) { .pn:hover .pn__pic img { transform: scale(1.03); } .pn:hover .btn--k { background: #3a3129; } }
+.night { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100lvh + 44 * var(--u)); padding-top: calc(230 * var(--u)); } /* where the page ends, the footer has the screen to itself */
+
+@media (max-width: 1023px), (max-aspect-ratio: 1/1) {
+  .ph { padding: calc(102 * var(--u)) var(--gut) calc(58 * var(--u)); }
+  .ph h1 br { display: inline; } .ph h1 br.d { display: none; }
+  .ph h1 { font-size: calc(var(--fm, 94) * var(--u)); }
+  .ph__info { grid-template-columns: 1fr; gap: calc(14 * var(--u)); margin-top: calc(26 * var(--u)); }
+  .ph__lead { font-size: calc(27 * var(--u)); }
+  .ph__meta { justify-items: start; text-align: left; }
+  html:not(.live) .ph::after { bottom: calc(-150 * var(--u)); height: calc(330 * var(--u)); background-size: max(100%, calc(767 * var(--u))) 100%; }
+  .pg { gap: calc(9 * var(--u)); }
+  .pr { flex-wrap: wrap; gap: calc(9 * var(--u)); }
+  .pi { flex: 1 1 100%; } .pi--h { flex: 1 1 calc(var(--p, .5) * (99.9% - 9 * var(--u))); } .pi--t { flex: 1 1 calc(var(--p, .3333) * (99.9% - 18 * var(--u))); } /* --p: this picture's share of the width, so pictures side by side end at one height */
+  .pi a { border-radius: calc(15 * var(--u)); }
+  .pn { margin-top: calc(40 * var(--u)); padding: calc(40 * var(--u)) var(--gut) calc(84 * var(--u)); }
+  .pn__in { grid-template-columns: 1fr; gap: calc(22 * var(--u)); }
+  .pn__pic { order: -1; width: 62%; }
+  .pn h2 { font-size: calc(min(var(--fm, 52), 58) * var(--u)); text-wrap: balance; } .pn h2 br { display: inline; } .pn h2 br.d { display: none; }
+  .pn .btn { margin-top: calc(20 * var(--u)); }
+  .night { padding-top: calc(170 * var(--u)); }
+}
+
+/* a phone held sideways: the light runs from edge to edge */
+@media (max-height: 480px) and (orientation: landscape) { html:not(.live) .ph::after { background-size: 100% 100%; } .ph, .pg, .pn { padding-left: var(--gl, var(--gut)); padding-right: var(--gr, var(--gut)); } }
+@media print { .night { min-height: 0; padding-top: calc(40 * var(--u)); } } /* no empty sheet before the last one */

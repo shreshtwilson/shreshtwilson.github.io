@@ -1,0 +1,321 @@
+/* The phone on the homepage. 1em = 1/39 of the phone's width.
+   data-f="45" and "11" are the feed, "916" is a full-screen story; every difference between them is a number, so all of it moves.
+   --post-h: the height of one post. Inside a post things are placed with transforms, so a new size never lays the page out again.
+   The screen scrolls like any box: with the cursor or a finger on it, or the arrow keys. It ends on the sixth ad, with the first peeping in below. */
+@property --post-h { syntax: "<number>"; inherits: true; initial-value: 61.2; }
+.ph {
+  --ph-e: cubic-bezier(.3, .8, .2, 1);
+  --post-h: 61.2;
+  transition: --post-h .55s var(--ph-e);
+  font-size: calc(var(--pw) / 39);
+  font-family: Satoshi, system-ui, sans-serif;
+  box-sizing: border-box;
+  position: relative;
+  width: 39em;
+  height: 78em;
+  border-radius: 6.2em;
+  background: #0d0b0a;
+  padding: 1.1em;
+  user-select: none;
+}
+
+.ph *,
+.ph *::before,
+.ph *::after {
+  box-sizing: border-box;
+}
+
+.ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, .16);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ph__screen {
+  width: 36.8em;
+  height: 75.8em;
+  border-radius: 5.2em;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  overflow-anchor: none;
+  background: #fff;
+  position: relative;
+  contain: layout paint style;
+  transition: background-color .55s var(--ph-e);
+}
+.ph__screen::-webkit-scrollbar { display: none; }
+.ph__screen:focus { outline: none; }
+.by-key .ph:focus-within { outline: 3px solid var(--ink); outline-offset: 5px; }
+/* a finger: every swipe ends on a whole ad. While the page itself is moving, a finger on the phone goes on moving the page (js/home.js) */
+@media (hover: none) {
+  .ph__screen { scroll-snap-type: y mandatory; scroll-padding-top: 5.2em; }
+  .po { scroll-snap-align: start; }
+  .ph__screen.is-shut { overflow-y: hidden; }
+}
+
+.ph__bar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 5.2em;
+  z-index: 5;
+  background: #fff;
+  color: #000;
+  display: grid;
+  grid-template-columns: 1fr 11.6em 1fr;
+  align-items: start;
+  transition: background-color .55s var(--ph-e),
+              color .55s var(--ph-e);
+}
+
+.ph__bar b {
+  justify-self: center;
+  margin-top: calc(1.7em / 1.7);
+  font-size: 1.7em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ph__isle {
+  display: block;
+  width: 11.6em;
+  height: 3.3em;
+  margin-top: 1.1em;
+  border-radius: 2em;
+  background: #0d0b0a;
+}
+
+.ph__sig {
+  justify-self: center;
+  margin-top: 2em;
+  height: 1.5em;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+}
+
+.ph__sig svg {
+  height: 1.5em;
+  width: auto;
+  display: block;
+}
+
+.ph__feed {
+  position: relative;
+  width: 100%;
+  height: calc((5 * var(--post-h) + 70.6) * 1em - 2px); /* 2px: nothing is left to scroll after the last ad, so the next swipe moves the page */
+  overflow: hidden;
+  overflow: clip; /* not a scrolling box of its own: the posts snap to the phone's screen */
+}
+
+.po {
+  position: relative;
+  width: 100%;
+  height: calc(var(--post-h) * 1em);
+  overflow: hidden;
+  background: #fff;
+  transition: background-color .55s var(--ph-e);
+}
+
+.po__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5.8em;
+  padding: 0 1.4em;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  transition: transform .55s var(--ph-e);
+}
+
+.po__av {
+  width: calc(3.6em / 1.7);
+  height: calc(3.6em / 1.7);
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: 1.7em;
+  font-weight: 700;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.po__top p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .15em;
+}
+
+.po__top b {
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #17130f;
+  transition: color .55s var(--ph-e);
+}
+
+.po__top small {
+  font-size: 1.25em;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #6a6560;
+  transition: color .55s var(--ph-e);
+}
+
+.po__dots {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: .32em;
+}
+
+.po__dots i {
+  display: block;
+  width: .42em;
+  height: .42em;
+  border-radius: 50%;
+  background: #17130f;
+  transition: background-color .55s var(--ph-e);
+}
+
+.po__ad {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: #eee;
+  width: 100%;
+  height: 46em;
+  transform: translateY(5.8em);
+  transition: height .55s var(--ph-e),
+              transform .55s var(--ph-e);
+}
+
+.po__ad::after {
+  content: "";
+  position: absolute;
+  top: 50.2em;
+  left: 0;
+  right: 0;
+  height: 15.22em;
+  background: linear-gradient(transparent, rgba(13, 11, 10, .03) 5%, rgba(13, 11, 10, .15) 11%, rgba(13, 11, 10, .31) 18%, rgba(13, 11, 10, .44) 27%, rgba(13, 11, 10, .54) 42%, rgba(13, 11, 10, .66));
+  opacity: 0;
+  transition: opacity .55s var(--ph-e);
+}
+
+.po__ad img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0;
+  transition: opacity .3s var(--ph-e);
+}
+
+.po__cta {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  transform: translateY(51.8em);
+  width: 36.8em;
+  height: 4.4em;
+  padding: 0 1.4em;
+  display: flex;
+  align-items: center;
+  background: #f7f2ec;
+  color: #17130f;
+  transition: transform .55s var(--ph-e), width .55s var(--ph-e), height .55s var(--ph-e), border-radius .55s var(--ph-e), background-color .55s var(--ph-e);
+}
+
+.po__cta span {
+  transform: translateX(calc(0em + 0%));
+  font-size: 1.55em;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform .55s var(--ph-e);
+}
+
+.po__cta svg {
+  position: absolute;
+  left: 34em;
+  width: 1.4em;
+  height: 1.4em;
+  display: block;
+  opacity: 1;
+  transition: opacity .3s var(--ph-e);
+}
+
+.po__icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(56.2em);
+  width: 100%;
+  height: 5em;
+  padding: 0 1.4em;
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  color: #17130f;
+  transition: transform .55s var(--ph-e), color .55s var(--ph-e);
+}
+
+.po__icons svg {
+  width: 2.3em;
+  height: 2.3em;
+  display: block;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.po__icons svg:last-child {
+  margin-left: auto;
+}
+
+/* Format: 4:5 */
+.ph[data-f="45"] .po__ad .a45 {
+  opacity: 1;
+}
+
+/* Format: 1:1 */
+.ph[data-f="11"] { --post-h: 52; }
+.ph[data-f="11"] .po__ad { height: 36.8em; }
+.ph[data-f="11"] .po__ad .a11 { opacity: 1; }
+.ph[data-f="11"] .po__cta { transform: translateY(42.6em); }
+.ph[data-f="11"] .po__icons { transform: translateY(47em); }
+
+/* Format: 9:16 */
+.ph[data-f="916"] .ph__bar { background: #0d0b0a; color: #fff; }
+.ph[data-f="916"] .ph__screen { background: #0d0b0a; }
+.ph[data-f="916"] { --post-h: 71; } /* a little taller than the screen: the next story never shows a line of itself at the bottom */
+.ph[data-f="916"] .po { background: #0d0b0a; }
+.ph[data-f="916"] .po__ad { height: 65.42em; transform: translateY(0); }
+.ph[data-f="916"] .po__ad::after,
+.ph[data-f="916"] .po__ad .a916 { opacity: 1; }
+.ph[data-f="916"] .po__top { transform: translateY(51.6em); }
+.ph[data-f="916"] .po__top b,
+.ph[data-f="916"] .po__top small { color: #fff; }
+.ph[data-f="916"] .po__dots i { background: #fff; }
+.ph[data-f="916"] .po__cta { transform: translate(1.4em, 58.4em); width: 34em; height: 5em; border-radius: 1.4em; background: #fff; }
+.ph[data-f="916"] .po__cta span { transform: translateX(calc(10.065em - 50%)); }
+.ph[data-f="916"] .po__cta svg { opacity: 0; }
+.ph[data-f="916"] .po__icons { transform: translateY(65.5em); color: #fff; }
+.ph[data-f="916"] .po__av { outline: 1px solid rgba(255, 255, 255, .34); outline-offset: -1px; }
