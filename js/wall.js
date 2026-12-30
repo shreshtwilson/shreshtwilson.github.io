@@ -2,10 +2,10 @@
 // on with it at the same speed while it fills the window, and leaves with it, always upright (so the canvas stays glued to the page here, and until the last ad has left: nothing hops when the wall is caught and let go). Sideways it goes on for ever: it drifts by itself, so new ads keep
 // coming in from the right, it goes where the pointer is, and it can be dragged, moved with two fingers or the arrow keys, and pinched. A click opens the
 // ad, a click on its black bar opens the project.
-import { spring, clamp, lerp, seg, mod } from './sky.js?v=7f1e026c';
-import { lens } from './lens.js?v=7f1e026c';
-import ADS from './ads.js?v=7f1e026c';
-import ORDER from './order.js?v=7f1e026c';
+import { spring, clamp, lerp, seg, mod } from './sky.js?v=0afa2add';
+import { lens } from './lens.js?v=0afa2add';
+import ADS from './ads.js?v=0afa2add';
+import ORDER from './order.js?v=0afa2add';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], pad = n => String(n).padStart(2, '0'), N = 48;
 
@@ -67,7 +67,7 @@ export function wall({ S, V, seen, add, near, load, openAd, dlg, small, root, go
   grab.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 2) { [two, px, py] = apart(); moved = 99; id = null; pan.vx = pan.vy = 0; } });
   grab.addEventListener('pointermove', e => { if (!fingers.has(e.pointerId)) return; fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 2 && two) { const [d, x, y] = apart(); if (!('GestureEvent' in window)) pinch(d / two, x, y); two = d; move(px, py, x, y, true); px = x; py = y; moved = 99; } });
   for (const t of ['pointerup', 'pointercancel']) grab.addEventListener(t, e => { fingers.delete(e.pointerId); if (fingers.size === 1) { [[id, [lx, ly]]] = [...fingers]; lt = performance.now(); pan.vx = pan.vy = 0; } });
-  const project = i => { const a = document.createElement('a'); a.href = `work/${ADS[i][1]}.html`; document.body.append(a); a.click(); a.remove(); };
+  const project = i => { const a = document.createElement('a'); a.href = `work/${ADS[i][1]}`; document.body.append(a); a.click(); a.remove(); };
   grab.addEventListener('click', e => { if (moved >= 7) return; const c = hit(e.clientX, e.clientY); if (c) c.bar ? project(c.layer) : openAd(c.layer); }); // on click, not on pointerup: the same tap would land on the window that has just opened
 
   // with the keyboard: left and right move the wall one ad along (up and down stay the page's), Enter opens the ad in the middle

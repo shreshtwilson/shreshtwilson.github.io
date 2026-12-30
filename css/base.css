@@ -1,12 +1,12 @@
 /* Shared by the homepage and every project page:
    fonts, colours, the design unit, menu, buttons, footer. No shadows anywhere: hairlines and glass only. */
-@font-face { font-family: Gambetta; src: url(../fonts/Gambetta-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Gambetta; src: url(../fonts/Gambetta-Regular.otf?v=ad720b72) format("opentype"); font-weight: 400; font-display: swap; }
 /* the same width and the same line as Gambetta, from fonts a computer already has: for the moment before it arrives, and for networks that keep it away */
 @font-face { font-family: "Gambetta Mac"; src: local("Iowan Old Style Roman"), local("IowanOldStyle-Roman"); size-adjust: 96%; ascent-override: 96.9%; descent-override: 30.2%; line-gap-override: 8.3%; }
 @font-face { font-family: "Gambetta PC"; src: local("Georgia"); size-adjust: 98%; ascent-override: 94.9%; descent-override: 29.6%; line-gap-override: 8.2%; }
-@font-face { font-family: Satoshi; src: url(../fonts/Satoshi-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Satoshi; src: url(../fonts/Satoshi-Medium.otf) format("opentype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: Satoshi; src: url(../fonts/Satoshi-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Satoshi; src: url(../fonts/Satoshi-Regular.otf?v=711c6243) format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Satoshi; src: url(../fonts/Satoshi-Medium.otf?v=93330866) format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Satoshi; src: url(../fonts/Satoshi-Bold.otf?v=50e4f9b7) format("opentype"); font-weight: 700; font-display: swap; }
 
 :root {
   /* one design pixel of the 1440 x 900 drawing. Everything in a scene is calc(N * var(--u)), so it scales as one picture */

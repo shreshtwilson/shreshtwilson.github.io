@@ -1,11 +1,11 @@
 // Homepage. Every section stands complete without this file. Here the glass, the phone, the ads and the list come alive:
 // the page scrolls as normal, and js/sky.js draws the light, the glass and the words under the glass behind it.
-import { sky, words, spring, clamp, lerp, seg, ease, out, mod } from './sky.js?v=7f1e026c';
-import { lens } from './lens.js?v=7f1e026c';
-import ADS from './ads.js?v=7f1e026c';
-import { wall, faceSize } from './wall.js?v=7f1e026c';
-import { board, STEPS, STAND, END } from './make.js?v=7f1e026c';
-import { back } from './back.js?v=7f1e026c';
+import { sky, words, spring, clamp, lerp, seg, ease, out, mod } from './sky.js?v=0afa2add';
+import { lens } from './lens.js?v=0afa2add';
+import ADS from './ads.js?v=0afa2add';
+import { wall, faceSize } from './wall.js?v=0afa2add';
+import { board, STEPS, STAND, END } from './make.js?v=0afa2add';
+import { back } from './back.js?v=0afa2add';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, pad = n => String(n).padStart(2, '0');
 // a picture for the canvas, decoded away from the page so nothing stands still while it comes in
@@ -40,7 +40,7 @@ if (matchMedia('(hover: none)').matches) { // a finger that lands on the phone w
 const dlg = $('dialog.ad'), past = back(() => dlg.close()); let opened = 0; dlg.tabIndex = -1; dlg.addEventListener('close', past.out);
 function openAd(i) {
   const [, page, name, , style] = ADS[i], im = $('.ad__p', dlg), b = $('.ad__t a', dlg); im.removeAttribute('src'); im.style.background = ADS[i][3]; im.src = `img/ads-l/${pad(i)}.webp`; im.alt = `${name} ad`;
-  $('h3', dlg).textContent = style; b.href = `work/${page}.html`; $('.ad__t p', dlg).textContent = `${page === 'monaara' ? 'Carousel' : 'Static ad'} for ${name}`; dlg.showModal(); past.in(); opened = performance.now(); dlg.scrollTop = 0; if (!root.classList.contains('by-key')) dlg.focus();
+  $('h3', dlg).textContent = style; b.href = `work/${page}`; $('.ad__t p', dlg).textContent = `${page === 'monaara' ? 'Carousel' : 'Static ad'} for ${name}`; dlg.showModal(); past.in(); opened = performance.now(); dlg.scrollTop = 0; if (!root.classList.contains('by-key')) dlg.focus();
 }
 // the second click of a double click lands on the window that has just opened: it does nothing
 dlg.addEventListener('click', e => { if (e.detail > 1 || performance.now() - opened < 400) return e.preventDefault(); if (e.target === dlg || e.target.closest('.ad__x')) dlg.close(); }); // beside the sheet, or the cross

@@ -1,6 +1,6 @@
 // Shared by every page: the floating menu, the phone menu, the light in the footer name, the picture viewer.
-import { lens } from './lens.js?v=7f1e026c';
-import { back } from './back.js?v=7f1e026c';
+import { lens } from './lens.js?v=0afa2add';
+import { back } from './back.js?v=0afa2add';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
 addEventListener('keydown', e => { if (e.key === 'Tab') root.classList.add('by-key'); }, true); addEventListener('pointerdown', () => root.classList.remove('by-key'), true);
