@@ -1,6 +1,9 @@
 /* Shared by the homepage and every project page:
    fonts, colours, the design unit, menu, buttons, footer. No shadows anywhere: hairlines and glass only. */
 @font-face { font-family: Gambetta; src: url(https://shreshtwilson.pages.dev/fonts/Gambetta-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
+/* the same width and the same line as Gambetta, from fonts a computer already has: for the moment before it arrives, and for networks that keep it away */
+@font-face { font-family: "Gambetta Mac"; src: local("Iowan Old Style Roman"), local("IowanOldStyle-Roman"); size-adjust: 96%; ascent-override: 96.9%; descent-override: 30.2%; line-gap-override: 8.3%; }
+@font-face { font-family: "Gambetta PC"; src: local("Georgia"); size-adjust: 98%; ascent-override: 94.9%; descent-override: 29.6%; line-gap-override: 8.2%; }
 @font-face { font-family: Satoshi; src: url(https://shreshtwilson.pages.dev/fonts/Satoshi-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Satoshi; src: url(https://shreshtwilson.pages.dev/fonts/Satoshi-Medium.otf) format("opentype"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Satoshi; src: url(https://shreshtwilson.pages.dev/fonts/Satoshi-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
@@ -13,7 +16,7 @@
   --line: #efe5db; --line-2: #d9ccbf; --cream: #fff7ef;
   --o1: #ffd9b8; --o2: #ffb46a; --o3: #ff8a3d; --o4: #ff6a2e;
   --dark: #17130f; --dark-2: #241f1b; --dark-line: #3d352e; --dark-ink: #f6f2ec; --dark-ink-2: #b8b0a6;
-  --serif: Gambetta, "Iowan Old Style", Georgia, serif;
+  --serif: Gambetta, "Gambetta Mac", "Gambetta PC", "Iowan Old Style", Georgia, serif;
   --sans: Satoshi, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --body: max(16px, calc(18 * var(--u)));
@@ -50,7 +53,7 @@ h1, h2, .nav, .sizes .ph, .pj h3, .shapes button, .hint, .tip, .film__play, .cat
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; } dialog { color: var(--ink); } dialog:focus { outline: none; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; z-index: 100; left: 16px; top: 12px; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 500; transform: translateY(calc(-100% - 20px)); }
-.skip:focus { transform: none; }
+.skip:focus { transform: none; } .skip:focus-visible { outline-color: #fff; outline-offset: -6px; } /* inside the button: seen on white and on dark */
 
 /* the light behind the page (js/sky.js). It travels with the page, or stays still while a section is held */
 .sky { position: absolute; z-index: 0; inset: 0; overflow: clip; pointer-events: none; }
@@ -118,6 +121,7 @@ html:not(.live) .night .btn--g { background: rgba(255, 255, 255, .1); border-col
 .nav.on-dark { color: var(--dark-ink); } .nav.on-dark .nav__g { background: rgba(40, 32, 26, .5); }
 .nav.on-dark .nav__g::before { background: #1b1612; opacity: .74; }
 .nav.on-dark .nav__cta { background: #fff; color: var(--ink); }
+.nav.on-dark:not(:has([aria-expanded="true"])) :focus-visible { outline-color: #fff; }
 /* the open phone menu is white, so the bar on it is too, also over the dark end */
 .nav.on-dark:has([aria-expanded="true"]) { color: var(--ink); } .nav.on-dark:has([aria-expanded="true"]) .nav__g { background: rgba(255, 255, 255, .6); } .nav.on-dark:has([aria-expanded="true"]) .nav__g::before { background: #fff; }
 @media (max-width: 1023px), (max-aspect-ratio: 1/1) {
@@ -146,7 +150,7 @@ html:not(.live) .night, .is-lost .night { background: linear-gradient(transparen
 .night :focus-visible { outline-color: #fff; }
 
 /* footer */
-.foot { position: relative; padding: 0 max(12px, calc(20 * var(--u))); }
+.foot { position: relative; max-width: calc(326svh + 40 * var(--u)); margin: 0 auto; padding: 0 max(12px, calc(20 * var(--u))); } /* the big name is as high as it is wide: on a screen more than three times as wide as high it would push the cards under the menu bar */
 .foot__cards { display: grid; grid-template-columns: 1.35fr 1.35fr 1fr 1fr; gap: max(8px, calc(14 * var(--u))); }
 .fc { position: relative; min-height: calc(204 * var(--u)); padding: calc(28 * var(--u)) calc(30 * var(--u)); border-radius: calc(32 * var(--u)); border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); display: flex; flex-direction: column; justify-content: space-between; }
 .live:not(.is-lost) .fc { background: none; border-color: transparent; }

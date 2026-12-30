@@ -1,7 +1,7 @@
 // Project pages (and the 404 page): the same light as the homepage behind the project's name, and one piece of glass that
 // runs over the letters and settles as the full stop. Without js/sky.js the page stands still and complete.
-import { sky, words, spring, clamp, lerp, ease } from './sky.js?v=6caf58ad';
-import { lens } from './lens.js?v=6caf58ad';
+import { sky, words, spring, clamp, lerp, ease } from './sky.js?v=0d44506c';
+import { lens } from './lens.js?v=0d44506c';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const K = root.classList.contains('live') && sky(); if (K) live(K); else root.classList.remove('live');
