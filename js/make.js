@@ -2,7 +2,7 @@
 // and the brief, the reviews and four ads from the library rise into their places; 0 to 1 is brief and research, 1 to 2 idea and layout,
 // 2 to 3 design and QC. js/home.js makes that number out of the scroll, so the film runs both ways and rests where the page rests.
 // Every place is in the window's own units: 706 wide, a board of 706 x 600 under its bar (css/home.css has the same sizes).
-import { lerp, seg, ease, out } from './sky.js?v=0d44506c';
+import { lerp, seg, ease, out } from './sky.js?v=7f1e026c';
 
 export const STEPS = [0, 1, 2], STAND = [.92, 1.85, 3], END = 3; // where each step begins, the last picture of each step, and the end
 const OP = [.945, .639, .535, .438, .351, .27, .2, .131, .061]; // how dark each headline line is in the ad (the sixth stands almost wholly behind the box)

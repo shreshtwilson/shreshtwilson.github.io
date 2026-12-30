@@ -2,7 +2,7 @@
 // held), lets the pointer or a finger brush the aurora, and draws every element marked data-glass as a piece of glass.
 // A page adds its own scenes with add(part); a part's frame(view, scene) puts what it wants drawn into the scene. Its before(view) runs
 // ahead of everything that is measured: a part that moves the page does it there, or the light and the glass would be a frame behind.
-import { createLight, LIGHTDIR } from './light.js?v=0d44506c';
+import { createLight, LIGHTDIR } from './light.js?v=7f1e026c';
 
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, SMALL = '(max-width: 1023px), (max-aspect-ratio: 1/1)';
 export const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a)), ease = x => x * x * (3 - 2 * x), out = x => 1 - (1 - x) ** 3, mod = (a, n) => ((a % n) + n) % n;

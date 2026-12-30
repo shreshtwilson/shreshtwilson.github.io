@@ -2,10 +2,10 @@
 // on with it at the same speed while it fills the window, and leaves with it, always upright (so the canvas stays glued to the page here, and until the last ad has left: nothing hops when the wall is caught and let go). Sideways it goes on for ever: it drifts by itself, so new ads keep
 // coming in from the right, it goes where the pointer is, and it can be dragged, moved with two fingers or the arrow keys, and pinched. A click opens the
 // ad, a click on its black bar opens the project.
-import { spring, clamp, lerp, seg, mod } from './sky.js?v=0d44506c';
-import { lens } from './lens.js?v=0d44506c';
-import ADS from './ads.js?v=0d44506c';
-import ORDER from './order.js?v=0d44506c';
+import { spring, clamp, lerp, seg, mod } from './sky.js?v=7f1e026c';
+import { lens } from './lens.js?v=7f1e026c';
+import ADS from './ads.js?v=7f1e026c';
+import ORDER from './order.js?v=7f1e026c';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], pad = n => String(n).padStart(2, '0'), N = 48;
 

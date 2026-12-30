@@ -1,11 +1,11 @@
 // Homepage. Every section stands complete without this file. Here the glass, the phone, the ads and the list come alive:
 // the page scrolls as normal, and js/sky.js draws the light, the glass and the words under the glass behind it.
-import { sky, words, spring, clamp, lerp, seg, ease, out, mod } from './sky.js?v=0d44506c';
-import { lens } from './lens.js?v=0d44506c';
-import ADS from './ads.js?v=0d44506c';
-import { wall, faceSize } from './wall.js?v=0d44506c';
-import { board, STEPS, STAND, END } from './make.js?v=0d44506c';
-import { back } from './back.js?v=0d44506c';
+import { sky, words, spring, clamp, lerp, seg, ease, out, mod } from './sky.js?v=7f1e026c';
+import { lens } from './lens.js?v=7f1e026c';
+import ADS from './ads.js?v=7f1e026c';
+import { wall, faceSize } from './wall.js?v=7f1e026c';
+import { board, STEPS, STAND, END } from './make.js?v=7f1e026c';
+import { back } from './back.js?v=7f1e026c';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, pad = n => String(n).padStart(2, '0');
 // a picture for the canvas, decoded away from the page so nothing stands still while it comes in
